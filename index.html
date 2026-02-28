@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球核心资产周报</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); color: #333; min-height: 100vh; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 15px; background: rgba(255,255,255,0.95); border-radius: 16px; margin-bottom: 15px; }
+        .logo { font-size: 1.6rem; font-weight: bold; color: #0f172a; }
+        .positive { color: #22c55e; } .negative { color: #ef4444; }
+        .nav-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .nav-tab { padding: 5px 12px; background: rgba(15,23,42,0.1); border: 1px solid rgba(15,23,42,0.3); border-radius: 20px; cursor: pointer; color: #0f172a; font-weight: 500; font-size: 0.75rem; }
+        .nav-tab.active { background: #0f172a; color: white; }
+        .content { display: none; } .content.active { display: block; }
+        .section { background: rgba(255,255,255,0.95); border-radius: 16px; padding: 20px; margin-bottom: 15px; }
+        .section h2 { color: #0f172a; font-size: 1.2rem; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #0f172a; }
+        .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .stock-card { background: #f8f8f8; padding: 15px; border-radius: 12px; border-left: 4px solid #0f172a; }
+        .stock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .stock-name { font-weight: bold; color: #333; font-size: 0.95rem; }
+        .stock-code { font-size: 0.75rem; color: #666; }
+        .stock-price { font-size: 1.3rem; font-weight: bold; color: #0f172a; }
+        .stock-change { font-size: 0.85rem; margin-top: 3px; }
+        .tag { display: inline-block; padding: 2px 8px; background: rgba(15,23,42,0.1); border-radius: 4px; font-size: 0.7rem; color: #0f172a; margin-right: 5px; }
+        footer { text-align: center; padding: 20px; color: #999; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🌍 全球核心资产周报</div>
+            <h1>23家跨行业龙头研究跟踪</h1>
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));document.getElementById('all').classList.add('active');document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">全部</div>
+                <div class="nav-tab" onclick="document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));document.getElementById('baijiu').classList.add('active');document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">白酒</div>
+                <div class="nav-tab" onclick="document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));document.getElementById('tech').classList.add('active');document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">科技</div>
+            </div>
+        </header>
+
+        <div id="all" class="content active">
+            <div class="section">
+                <h2>23家核心资产</h2>
+                <div class="stock-grid">
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">贵州茅台</div><div class="stock-code">600519.SH</div></div>
+                            <div><div class="stock-price">1,580.00</div><div class="stock-change positive">+1.2%</div></div>
+                        </div>
+                        <span class="tag">白酒</span><span class="tag">A股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">古井贡酒</div><div class="stock-code">000596.SZ</div></div>
+                            <div><div class="stock-price">198.00</div><div class="stock-change positive">+2.1%</div></div>
+                        </div>
+                        <span class="tag">白酒</span><span class="tag">A股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">苹果 Apple</div><div class="stock-code">AAPL</div></div>
+                            <div><div class="stock-price">$235.50</div><div class="stock-change positive">+0.8%</div></div>
+                        </div>
+                        <span class="tag">科技</span><span class="tag">美股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">微软 Microsoft</div><div class="stock-code">MSFT</div></div>
+                            <div><div class="stock-price">$412.30</div><div class="stock-change positive">+1.5%</div></div>
+                        </div>
+                        <span class="tag">科技</span><span class="tag">美股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">英伟达 NVIDIA</div><div class="stock-code">NVDA</div></div>
+                            <div><div class="stock-price">$125.00</div><div class="stock-change negative">-2.1%</div></div>
+                        </div>
+                        <span class="tag">科技</span><span class="tag">AI芯片</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">Meta</div><div class="stock-code">META</div></div>
+                            <div><div class="stock-price">$685.20</div><div class="stock-change positive">+2.3%</div></div>
+                        </div>
+                        <span class="tag">科技</span><span class="tag">社交媒体</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">腾讯</div><div class="stock-code">0700.HK</div></div>
+                            <div><div class="stock-price">485.00</div><div class="stock-change positive">+1.8%</div></div>
+                        </div>
+                        <span class="tag">科技</span><span class="tag">港股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">特斯拉 Tesla</div><div class="stock-code">TSLA</div></div>
+                            <div><div class="stock-price">$280.50</div><div class="stock-change positive">+3.2%</div></div>
+                        </div>
+                        <span class="tag">汽车</span><span class="tag">新能源</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">比亚迪 BYD</div><div class="stock-code">1211.HK</div></div>
+                            <div><div class="stock-price">298.00</div><div class="stock-change positive">+2.8%</div></div>
+                        </div>
+                        <span class="tag">汽车</span><span class="tag">新能源</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">嘉年华邮轮 Carnival</div><div class="stock-code">CCL</div></div>
+                            <div><div class="stock-price">$28.50</div><div class="stock-change positive">+1.5%</div></div>
+                        </div>
+                        <span class="tag">邮轮</span><span class="tag">旅游</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">皇家加勒比 RCL</div><div class="stock-code">RCL</div></div>
+                            <div><div class="stock-price">$258.00</div><div class="stock-change positive">+2.1%</div></div>
+                        </div>
+                        <span class="tag">邮轮</span><span class="tag">旅游</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">亚马逊 Amazon</div><div class="stock-code">AMZN</div></div>
+                            <div><div class="stock-price">$198.50</div><div class="stock-change positive">+1.2%</div></div>
+                        </div>
+                        <span class="tag">电商</span><span class="tag">云计算</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">阿里巴巴 Alibaba</div><div class="stock-code">BABA</div></div>
+                            <div><div class="stock-price">$95.20</div><div class="stock-change positive">+3.5%</div></div>
+                        </div>
+                        <span class="tag">电商</span><span class="tag">中概股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">京东 JD.com</div><div class="stock-code">JD</div></div>
+                            <div><div class="stock-price">$38.50</div><div class="stock-change positive">+2.8%</div></div>
+                        </div>
+                        <span class="tag">电商</span><span class="tag">中概股</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">沃尔玛 Walmart</div><div class="stock-code">WMT</div></div>
+                            <div><div class="stock-price">$98.50</div><div class="stock-change positive">+0.6%</div></div>
+                        </div>
+                        <span class="tag">零售</span><span class="tag">消费</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">Costco</div><div class="stock-code">COST</div></div>
+                            <div><div class="stock-price">$985.00</div><div class="stock-change positive">+1.8%</div></div>
+                        </div>
+                        <span class="tag">零售</span><span class="tag">会员制</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">美国运通 Amex</div><div class="stock-code">AXP</div></div>
+                            <div><div class="stock-price">$285.00</div><div class="stock-change positive">+0.9%</div></div>
+                        </div>
+                        <span class="tag">金融</span><span class="tag">支付</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">可口可乐 Coca-Cola</div><div class="stock-code">KO</div></div>
+                            <div><div class="stock-price">$68.50</div><div class="stock-change positive">+0.4%</div></div>
+                        </div>
+                        <span class="tag">饮料</span><span class="tag">消费</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">百事可乐 Pepsi</div><div class="stock-code">PEP</div></div>
+                            <div><div class="stock-price">$158.00</div><div class="stock-change negative">-0.3%</div></div>
+                        </div>
+                        <span class="tag">饮料</span><span class="tag">食品</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">麦当劳 McDonald's</div><div class="stock-code">MCD</div></div>
+                            <div><div class="stock-price">$312.00</div><div class="stock-change positive">+1.1%</div></div>
+                        </div>
+                        <span class="tag">餐饮</span><span class="tag">快餐</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">百胜中国 YUMC</div><div class="stock-code">YUMC</div></div>
+                            <div><div class="stock-price">$52.80</div><div class="stock-change positive">+2.5%</div></div>
+                        </div>
+                        <span class="tag">餐饮</span><span class="tag">肯德基</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">太平洋航运 Pacific Basin</div><div class="stock-code">2343.HK</div></div>
+                            <div><div class="stock-price">2.85</div><div class="stock-change positive">+4.2%</div></div>
+                        </div>
+                        <span class="tag">航运</span><span class="tag">干散货</span>
+                    </div>
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <div><div class="stock-name">洲际船务 COSCO SHIPPING</div><div class="stock-code">1919.HK</div></div>
+                            <div><div class="stock-price">12.50</div><div class="stock-change positive">+3.8%</div></div>
+                        </div>
+                        <span class="tag">航运</span><span class="tag">集装箱</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="baijiu" class="content">
+            <div class="section">
+                <h2>🍶 白酒板块</h2>
+                <p>白酒行业整体稳健，高端白酒需求刚性，茅台、古井贡等龙头企业业绩持续增长。</p>
+            </div>
+        </div>
+
+        <div id="tech" class="content">
+            <div class="section">
+                <h2>💻 科技板块</h2>
+                <p>AI浪潮推动科技巨头估值提升，微软、英伟达、Meta等公司在AI领域持续投入，业绩表现亮眼。</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 全球核心资产周报 | 数据仅供参考，不构成投资建议</p>
+        </footer>
+    </div>
+</body>
+</html>
